@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "family": "COMPLEXITY",
+  "role": "lab",
+  "visibility": "public",
+  "book": "ComputationalComplexityResearch",
+  "cutover": "staged",
+  "legacy_authority_preserved": true
+}
