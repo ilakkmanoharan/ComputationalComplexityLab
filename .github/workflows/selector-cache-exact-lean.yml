@@ -1,0 +1,33 @@
+name: Selector-cache exact Lean audit
+on:
+  push:
+    branches:
+      - outreach-selector-cache-20261230
+    paths:
+      - 'research/handoff/2026-12-30-selector-cache-contracts/formal/**'
+      - '.github/workflows/selector-cache-exact-lean.yml'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    if: github.repository == 'ilakkmanoharan/ComputationalComplexityLab'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cslib-community/cslib-frontier
+          ref: 950a404e5257ead9e8741f16eb69efce585e7c0e
+          path: pinned-frontier
+          persist-credentials: false
+      - name: Install pinned Elan release
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o /tmp/elan-init.sh
+          test "$(git hash-object /tmp/elan-init.sh)" = d4d978d03b1bc87922d588f9667e8c52264173a5
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact source, kernel and permitted axioms
+        run: bash research/handoff/2026-12-30-selector-cache-contracts/formal/audit.sh "$GITHUB_WORKSPACE/pinned-frontier"
