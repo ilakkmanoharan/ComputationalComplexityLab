@@ -51,32 +51,32 @@ theorem universal_mem {n : Nat} {Key : Type*} {key : CNF (Vertex n) → Key}
     {keys : Finset Key} (cache : UniversalClosed key keys) (t : State n) :
     key (residual t) ∈ keys := by
   classical
-  let partial : Finset (Fin n) → State n := fun I j => if j ∈ I then t j else none
-  have reach (I : Finset (Fin n)) : key (residual (partial I)) ∈ keys := by
+  let restricted : Finset (Fin n) → State n := fun I j => if j ∈ I then t j else none
+  have reach (I : Finset (Fin n)) : key (residual (restricted I)) ∈ keys := by
     induction I using Finset.induction_on with
-    | empty => simpa [partial] using cache.root_mem
+    | empty => simpa [restricted] using cache.root_mem
     | @insert i I fresh ih =>
       cases bit : t i with
       | none =>
-        have eq : partial (insert i I) = partial I := by
+        have eq : restricted (insert i I) = restricted I := by
           funext j
           by_cases same : j = i
           · subst j
-            simp [partial, fresh, bit]
-          · simp [partial, same]
+            simp [restricted, fresh, bit]
+          · simp [restricted, same]
         rw [eq]
         exact ih
       | some b =>
-        have unset : partial I i = none := by simp [partial, fresh]
-        have eq : partial (insert i I) = Function.update (partial I) i (some b) := by
+        have unset : restricted I i = none := by simp [restricted, fresh]
+        have eq : restricted (insert i I) = Function.update (restricted I) i (some b) := by
           funext j
           by_cases same : j = i
           · subst j
-            simp [partial, bit]
-          · simp [partial, same]
+            simp [restricted, bit]
+          · simp [restricted, same]
         rw [eq]
-        exact cache.children_mem (partial I) ih i unset b
-  simpa [partial] using reach Finset.univ
+        exact cache.children_mem (restricted I) ih i unset b
+  simpa [restricted] using reach Finset.univ
 
 /-- Universal closure with all-state soundness requires at least three to the n keys. -/
 theorem card_ge_three_pow {n : Nat} {Key : Type*} {key : CNF (Vertex n) → Key}
@@ -233,7 +233,7 @@ theorem complete_witness (n : Nat) :
         key (residual (fun i => some (a i))) = key (residual (fun i => some (b i))) →
         OccurrenceRenames (residual (fun i => some (a i))) (residual (fun i => some (b i)))) := by
   classical
-  refine ⟨completeKey n, Finset.univ, by simp [Fintype.card_fun], ?_, ?_⟩
+  refine ⟨completeKey n, Finset.univ, by simp, ?_, ?_⟩
   · exact ⟨Finset.mem_univ _, fun _ _ _ _ _ => Finset.mem_univ _⟩
   · intro a b h
     have eq : a = b := by simpa using h
@@ -246,7 +246,7 @@ theorem universal_witness (n : Nat) :
       keys.card = 3 ^ n ∧ UniversalClosed key keys ∧ AllStateSound key := by
   classical
   refine ⟨stateKey n, Finset.univ, by
-    simp [Fintype.card_fun, Fintype.card_option, Fintype.card_bool], ?_, stateKey_sound n⟩
+    simp [Fintype.card_option, Fintype.card_bool], ?_, stateKey_sound n⟩
   exact ⟨Finset.mem_univ _, fun _ _ _ _ _ => Finset.mem_univ _⟩
 
 /-- A fixed-order prefix code records its length and the assigned Boolean bits. -/
@@ -343,6 +343,11 @@ theorem existential_witness (n : Nat) :
           simp [label, prefixState, p', next, same, inside, nextOutside]
     rw [stateKey_residual, ← equal]
     exact Finset.mem_map.mpr ⟨p', Finset.mem_univ _, rfl⟩
+
+-- The zero-selector boundary and strict separation at the first nontrivial size.
+example : (2 : Nat) ^ 0 = 1 ∧ 2 ^ (0 + 1) - 1 = 1 ∧ 3 ^ 0 = 1 := by decide
+example : (2 : Nat) ^ 2 = 4 ∧ 2 ^ (2 + 1) - 1 = 7 ∧ 3 ^ 2 = 9 := by decide
+example : (2 : Nat) ^ 2 < 2 ^ (2 + 1) - 1 ∧ 2 ^ (2 + 1) - 1 < 3 ^ 2 := by decide
 
 #print axioms card_ge_three_pow
 #print axioms card_ge_binary_tree
