@@ -15,7 +15,7 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
 # Cache cardinality for exhaustive selector branching
@@ -32,6 +32,10 @@ flattened signed literal occurrences), these complete assignments give `2 ^ n` d
 * `Cslib.Logic.PL.CNF.SelectorCache.Closed`: initial-key and two-outcome closure conditions.
 * `Cslib.Logic.PL.CNF.SelectorCache.card_ge_two_pow`: exponential lower bound on cache
   cardinality under `SelectorResidual.OccurrenceRenames` on complete residuals.
+* `SharpBounds.card_ge_three_pow`: sharp all-state lower bound under universal closure.
+* `SharpBounds.card_ge_binary_tree`: sharp all-state lower bound under existential closure.
+* `SharpBounds.complete_witness`, `SharpBounds.universal_witness`, and
+  `SharpBounds.existential_witness`: corresponding attaining caches.
 
 Adapted from Ilakkuvaselvi Manoharan's
 [`SatRenamingCache.exponentialRenamedKeys`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/a4b6be7d065ab797dac7c3460eab0f260081fbc7/research/pnp-resolution-replay/SatRenamingCache.lean#L552-L583),
@@ -132,7 +136,7 @@ open SelectorResidual (OccurrenceRenames State Vertex eq_of_occurrenceRenames re
 open scoped BigOperators
 
 /-- All partial-state collisions, not only complete assignments, preserve renaming. -/
-def AllStateSound {n : Nat} {Key : Type*} (key : CNF (Vertex n) → Key) : Prop :=
+@[expose] def AllStateSound {n : Nat} {Key : Type*} (key : CNF (Vertex n) → Key) : Prop :=
   ∀ s t : State n, key (residual s) = key (residual t) →
     OccurrenceRenames (residual s) (residual t)
 
@@ -145,6 +149,7 @@ structure UniversalClosed {n : Nat} {Key : Type*} (key : CNF (Vertex n) → Key)
   children_mem : ∀ s : State n, key (residual s) ∈ keys →
     ∀ i, s i = none → ∀ b : Bool, key (residual (Function.update s i (some b))) ∈ keys
 
+/-- Universal closure supplies the existential two-child branching condition. -/
 theorem UniversalClosed.toClosed {n : Nat} {Key : Type*}
     {key : CNF (Vertex n) → Key} {keys : Finset Key}
     (h : UniversalClosed key keys) : Closed key keys := by
@@ -448,7 +453,7 @@ theorem existential_witness (n : Nat) :
     rw [stateKey_residual, ← equal]
     exact Finset.mem_map.mpr ⟨p', Finset.mem_univ _, rfl⟩
 
--- The zero-selector boundary and strict separation at the first nontrivial size.
+-- The zero-selector boundary and strict separation at the first size at which all three are strictly separated.
 example : (2 : Nat) ^ 0 = 1 ∧ 2 ^ (0 + 1) - 1 = 1 ∧ 3 ^ 0 = 1 := by decide
 example : (2 : Nat) ^ 2 = 4 ∧ 2 ^ (2 + 1) - 1 = 7 ∧ 3 ^ 2 = 9 := by decide
 example : (2 : Nat) ^ 2 < 2 ^ (2 + 1) - 1 ∧ 2 ^ (2 + 1) - 1 < 3 ^ 2 := by decide

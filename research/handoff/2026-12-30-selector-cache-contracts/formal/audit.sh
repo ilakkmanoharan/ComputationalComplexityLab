@@ -42,3 +42,10 @@ sha256sum "$base/SelectorCache.integrated.lean"
 cp "$base/SelectorCache.integrated.lean" CslibFrontier/Logics/Propositional/CNF/SelectorCache.lean
 lake env lean -t 0 -DwarningAsError=true CslibFrontier/Logics/Propositional/CNF/SelectorCache.lean 2>&1 | tee /tmp/selector-cache-integrated-axioms.log
 audit_axioms /tmp/selector-cache-integrated-axioms.log
+
+# Compile the integrated module as an importable dependency and validate its public surface.
+lake build CslibFrontier.Logics.Propositional.CNF.SelectorCache
+printf '=== public client sha256 ===\n'
+sha256sum "$base/SelectorCacheClient.lean"
+lake env lean -t 0 -DwarningAsError=true "$base/SelectorCacheClient.lean"
+printf 'PASS: ordinary-import public client\n'
