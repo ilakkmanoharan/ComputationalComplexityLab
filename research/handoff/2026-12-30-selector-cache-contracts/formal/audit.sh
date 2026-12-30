@@ -15,7 +15,8 @@ lake exe cache get
 lake build CslibFrontier.Logics.Propositional.CNF.SelectorCache
 # Trust level zero; a failing elaboration or proof is a failing job. Never claim a pass from fixtures.
 lake env lean -t 0 -DwarningAsError=true "$base/SelectorCacheBounds.lean" 2>&1 | tee /tmp/selector-cache-axioms.log
-python3 - /tmp/selector-cache-axioms.log <<'PY2'
+audit_axioms() {
+python3 - "$1" <<'PY2'
 import re,sys
 s=open(sys.argv[1]).read()
 expected={'card_ge_three_pow','card_ge_binary_tree','complete_witness','universal_witness','existential_witness'}
@@ -33,3 +34,11 @@ allowed={'propext','Classical.choice','Quot.sound'}
 assert all(x<=allowed for x in seen.values()), seen
 print('PASS: exact Lean proof and axiom checks for all five declared audit targets:',seen)
 PY2
+}
+audit_axioms /tmp/selector-cache-axioms.log
+# Validate the exact integrated module on the same pinned upstream checkout.
+printf '=== integrated SelectorCache sha256 ===\n'
+sha256sum "$base/SelectorCache.integrated.lean"
+cp "$base/SelectorCache.integrated.lean" CslibFrontier/Logics/Propositional/CNF/SelectorCache.lean
+lake env lean -t 0 -DwarningAsError=true CslibFrontier/Logics/Propositional/CNF/SelectorCache.lean 2>&1 | tee /tmp/selector-cache-integrated-axioms.log
+audit_axioms /tmp/selector-cache-integrated-axioms.log
