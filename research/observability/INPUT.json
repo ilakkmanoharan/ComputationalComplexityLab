@@ -1,0 +1,24 @@
+{
+  "schema": "research-observability.v1",
+  "family": "COMPLEXITY",
+  "observed_at": "2026-12-30T19:38:25.276Z",
+  "coverage_complete": false,
+  "nodes": [],
+  "repositories": [
+    {
+      "role": "lab",
+      "pr_total": 0,
+      "pr_open": 0,
+      "pr_closed": 0,
+      "search_incomplete": false,
+      "source_head": "997bb5716693aff9297d1a134a4dcf1e47015a30",
+      "workflow_runs_total": 0,
+      "latest_run": null,
+      "worker_enabled": null
+    }
+  ],
+  "history_metrics": {},
+  "automations": [],
+  "role": "lab",
+  "visibility": "public"
+}
