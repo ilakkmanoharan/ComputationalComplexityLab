@@ -1,0 +1,71 @@
+{
+  "classification": "exact finite Python reproduction; no new Lean result",
+  "cases": [
+    {
+      "n": 0,
+      "complete_only_keys": 1,
+      "state_sound_existential_keys": 1,
+      "state_sound_universal_keys": 1,
+      "adaptive_tree_states": 1,
+      "distinct_degree_fingerprints": 1
+    },
+    {
+      "n": 1,
+      "complete_only_keys": 2,
+      "state_sound_existential_keys": 3,
+      "state_sound_universal_keys": 3,
+      "adaptive_tree_states": 3,
+      "distinct_degree_fingerprints": 3
+    },
+    {
+      "n": 2,
+      "complete_only_keys": 4,
+      "state_sound_existential_keys": 7,
+      "state_sound_universal_keys": 9,
+      "adaptive_tree_states": 7,
+      "distinct_degree_fingerprints": 9
+    },
+    {
+      "n": 3,
+      "complete_only_keys": 8,
+      "state_sound_existential_keys": 15,
+      "state_sound_universal_keys": 27,
+      "adaptive_tree_states": 15,
+      "distinct_degree_fingerprints": 27
+    },
+    {
+      "n": 4,
+      "complete_only_keys": 16,
+      "state_sound_existential_keys": 31,
+      "state_sound_universal_keys": 81,
+      "adaptive_tree_states": 31,
+      "distinct_degree_fingerprints": 81
+    },
+    {
+      "n": 5,
+      "complete_only_keys": 32,
+      "state_sound_existential_keys": 63,
+      "state_sound_universal_keys": 243,
+      "adaptive_tree_states": 63,
+      "distinct_degree_fingerprints": 243
+    },
+    {
+      "n": 6,
+      "complete_only_keys": 64,
+      "state_sound_existential_keys": 127,
+      "state_sound_universal_keys": 729,
+      "adaptive_tree_states": 127,
+      "distinct_degree_fingerprints": 729
+    },
+    {
+      "n": 7,
+      "complete_only_keys": 128,
+      "state_sound_existential_keys": 255,
+      "state_sound_universal_keys": 2187,
+      "adaptive_tree_states": 255,
+      "distinct_degree_fingerprints": 2187
+    }
+  ],
+  "total_partial_states": 3280,
+  "total_complete_states": 255
+}
